@@ -809,9 +809,9 @@ fn try_parse_as_hex_number(n: &str) -> Option<Result<i64, ByteOffsetParseError>>
         match chars.next() {
             Some(c @ '+') | Some(c @ '-') => {
                 return if chars.next().is_none() {
-                    Err(EmptyAfterSign)
-                } else {
                     Err(SignFoundAfterHexPrefix(c))
+                } else {
+                    Err(EmptyAfterSign)
                 }
             }
             _ => (),
