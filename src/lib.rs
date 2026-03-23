@@ -632,14 +632,14 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
             if i as u64 % (8 * self.panels) == 8 * self.panels - 1 {
                 self.writer.write_all(
                     self.border_style
-                        .outer_sep()
+                        .inner_sep()
                         .encode_utf8(&mut [0; 4])
                         .as_bytes(),
                 )?;
             } else {
                 self.writer.write_all(
                     self.border_style
-                        .inner_sep()
+                        .outer_sep()
                         .encode_utf8(&mut [0; 4])
                         .as_bytes(),
                 )?;
