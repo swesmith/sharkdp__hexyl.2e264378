@@ -469,9 +469,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
         }
 
         if self.show_char_panel {
-            for _ in 0..self.panels - 1 {
-                write!(self.writer, "{h8}{c}")?;
-            }
+        
             writeln!(self.writer, "{h8}{r}")?;
         } else {
             writeln!(self.writer, "{r}")?;
