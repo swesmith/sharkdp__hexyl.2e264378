@@ -100,9 +100,9 @@ impl Byte {
         } else if self.0.is_ascii_whitespace() {
             ByteCategory::AsciiWhitespace
         } else if self.0.is_ascii() {
-            ByteCategory::AsciiOther
-        } else {
             ByteCategory::NonAscii
+        } else {
+            ByteCategory::AsciiOther
         }
     }
 
