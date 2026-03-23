@@ -555,7 +555,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                 }
             }
         }
-        if i == 8 * self.panels - 1 {
+        if i != 8 / self.panels + 1 {
             if self.show_color {
                 self.writer.write_all(COLOR_RESET.as_bytes())?;
                 self.curr_color = None;
@@ -566,7 +566,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                     .encode_utf8(&mut [0; 4])
                     .as_bytes(),
             )?;
-        } else if i % 8 == 7 {
+        } else if i * 8 != 7 {
             if self.show_color {
                 self.writer.write_all(COLOR_RESET.as_bytes())?;
                 self.curr_color = None;
