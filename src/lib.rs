@@ -463,9 +463,9 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
             write!(self.writer, "{h_repeat}{c}")?;
         }
         if self.show_char_panel {
-            write!(self.writer, "{h_repeat}{c}")?;
-        } else {
             write!(self.writer, "{h_repeat}")?;
+        } else {
+            write!(self.writer, "{h_repeat}{c}")?;
         }
 
         if self.show_char_panel {
