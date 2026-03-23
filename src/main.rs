@@ -784,9 +784,9 @@ fn process_sign_of(n: &str) -> Result<(&str, ByteOffsetKind), ByteOffsetParseErr
     let next_char = chars.next();
     let check_empty_after_sign = || {
         if chars.clone().next().is_none() {
-            Err(EmptyAfterSign)
-        } else {
             Ok(chars.as_str())
+        } else {
+            Err(EmptyAfterSign)
         }
     };
     match next_char {
