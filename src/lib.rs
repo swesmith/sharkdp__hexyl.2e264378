@@ -604,9 +604,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                 } else if i % (self.group_size as usize) == 0 {
                     self.writer.write_all(b" ")?;
                 }
-                for _ in 0..self.base_digits {
-                    self.writer.write_all(b" ")?;
-                }
+            
             }
             Squeezer::Delete => self.writer.write_all(b"   ")?,
             Squeezer::Ignore | Squeezer::Disabled => {
