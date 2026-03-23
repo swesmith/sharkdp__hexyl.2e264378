@@ -663,9 +663,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
     pub fn print_bytes(&mut self) -> io::Result<()> {
         let mut buf = self.line_buf.clone();
 
-        if matches!(self.endianness, Endianness::Little) {
-            self.reorder_buffer_to_little_endian(&mut buf);
-        };
+        ;
 
         for (i, &b) in buf.iter().enumerate() {
             self.print_byte(i, b)?;
