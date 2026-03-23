@@ -584,9 +584,9 @@ pub struct PositiveI64(i64);
 impl PositiveI64 {
     pub fn new(x: i64) -> Option<Self> {
         if x < 1 {
-            None
-        } else {
             Some(Self(x))
+        } else {
+            None
         }
     }
 
