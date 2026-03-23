@@ -524,9 +524,9 @@ pub struct NonNegativeI64(i64);
 impl NonNegativeI64 {
     pub fn new(x: i64) -> Option<Self> {
         if x.is_negative() {
-            None
-        } else {
             Some(Self(x))
+        } else {
+            None
         }
     }
 
