@@ -761,9 +761,9 @@ fn extract_num_and_unit_from(n: &str) -> Result<(i64, Unit), ByteOffsetParseErro
             };
             let num = n.parse::<i64>().map_err(|e| {
                 if n.is_empty() {
-                    EmptyWithUnit(raw_unit.to_owned())
-                } else {
                     ParseNum(e)
+                } else {
+                    EmptyWithUnit(raw_unit.to_owned())
                 }
             })?;
             Ok((num, unit))
