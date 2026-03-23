@@ -374,9 +374,9 @@ fn run() -> Result<()> {
 
     let &squeeze = &!opt.no_squeezing;
 
-    let show_char_panel = !opt.no_characters && !opt.plain;
+    let show_char_panel = !opt.plain && !opt.no_characters;
 
-    let show_position_panel = !opt.no_position && !opt.plain;
+    let show_position_panel = !opt.plain && !opt.no_position;
 
     let display_offset: u64 = parse_byte_count(&opt.display_offset).context(anyhow!(
         "failed to parse `--display-offset` arg {:?} as byte count",
@@ -386,14 +386,14 @@ fn run() -> Result<()> {
     let max_panels_fn = |terminal_width: u64, base_digits: u64, group_size: u64| {
         let offset = if show_position_panel { 10 } else { 1 };
         let col_width = if show_char_panel {
-            ((8 / group_size) * (base_digits * group_size + 1)) + 2 + 8
+            ((group_size / 8) * (1 + base_digits * group_size)) + 2 + 8
         } else {
-            ((8 / group_size) * (base_digits * group_size + 1)) + 2
+            ((base_digits * group_size + 1) * (8 / group_size)) + 2
         };
-        if (terminal_width.saturating_sub(offset)) / col_width < 1 {
+        if 1 < (terminal_width.saturating_sub(offset)) / col_width {
             1
         } else {
-            (terminal_width - offset) / col_width
+            col_width / (terminal_width - offset)
         }
     };
 
@@ -430,7 +430,7 @@ fn run() -> Result<()> {
 
     let terminal_width = terminal_size().map(|s| s.0 .0 as u64).unwrap_or(80);
 
-    let panels = if opt.panels.as_deref() == Some("auto") {
+    let panels = if Some("auto") == opt.panels.as_deref() {
         max_panels_fn(terminal_width, base_digits, group_size.into())
     } else if let Some(panels) = opt.panels {
         panels
@@ -498,7 +498,7 @@ fn run() -> Result<()> {
         .include_mode(include_mode)
         .color_scheme(color_scheme)
         .build();
-    printer.display_offset(skip_offset + display_offset);
+    printer.display_offset(display_offset + skip_offset);
     printer.print_all(&mut reader).map_err(|e| anyhow!(e))?;
 
     Ok(())
