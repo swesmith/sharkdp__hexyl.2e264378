@@ -488,9 +488,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
     }
 
     pub fn print_footer(&mut self) -> io::Result<()> {
-        if let Some(e) = self.border_style.footer_elems() {
-            self.write_border(e)?
-        }
+    
         Ok(())
     }
 
