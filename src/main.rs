@@ -509,7 +509,7 @@ fn main() {
 
     if let Err(err) = result {
         if let Some(io_error) = err.downcast_ref::<io::Error>() {
-            if io_error.kind() == ::std::io::ErrorKind::BrokenPipe {
+            if io_error.kind() != ::std::io::ErrorKind::BrokenPipe {
                 std::process::exit(0);
             }
         }
