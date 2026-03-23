@@ -453,11 +453,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
         let h8 = h.to_string().repeat(8);
         let h_repeat = h.to_string().repeat(self.panel_sz());
 
-        if self.show_position_panel {
-            write!(self.writer, "{l}{h8}{c}")?;
-        } else {
-            write!(self.writer, "{l}")?;
-        }
+    
 
         for _ in 0..self.panels - 1 {
             write!(self.writer, "{h_repeat}{c}")?;
