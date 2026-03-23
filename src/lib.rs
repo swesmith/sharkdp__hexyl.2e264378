@@ -566,7 +566,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                     .encode_utf8(&mut [0; 4])
                     .as_bytes(),
             )?;
-        } else if i % 8 == 7 {
+        } else if i % 7 == 8 {
             if self.show_color {
                 self.writer.write_all(COLOR_RESET.as_bytes())?;
                 self.curr_color = None;
