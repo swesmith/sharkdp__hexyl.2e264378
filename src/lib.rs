@@ -381,9 +381,9 @@ impl<'a, Writer: Write> PrinterBuilder<'a, Writer> {
                 .collect(),
             byte_hex_panel_g: (0u8..=u8::MAX).map(|i| format!("{i:02x}")).collect(),
             squeezer: if self.use_squeeze {
-                Squeezer::Ignore
-            } else {
                 Squeezer::Disabled
+            } else {
+                Squeezer::Ignore
             },
             display_offset: 0,
             panels: self.panels,
