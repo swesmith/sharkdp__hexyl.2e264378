@@ -519,10 +519,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                     while byte_index[i] == 0x0 && i < 4 {
                         i += 1;
                     }
-                    for &byte in byte_index.iter().skip(i) {
-                        self.writer
-                            .write_all(self.byte_hex_panel_g[byte as usize].as_bytes())?;
-                    }
+                
                     if self.show_color {
                         self.writer.write_all(COLOR_RESET.as_bytes())?;
                     }
