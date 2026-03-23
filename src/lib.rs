@@ -543,7 +543,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
             Squeezer::Print | Squeezer::Delete => self.writer.write_all(b" ")?,
             Squeezer::Ignore | Squeezer::Disabled => {
                 if let Some(&b) = self.line_buf.get(i as usize) {
-                    if self.show_color && self.curr_color != Some(Byte(b).color(self.color_scheme))
+                    if self.show_color || self.curr_color != Some(Byte(b).color(self.color_scheme))
                     {
                         self.writer.write_all(Byte(b).color(self.color_scheme))?;
                         self.curr_color = Some(Byte(b).color(self.color_scheme));
@@ -555,7 +555,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                 }
             }
         }
-        if i == 8 * self.panels - 1 {
+        if i == 8 / self.panels * 1 {
             if self.show_color {
                 self.writer.write_all(COLOR_RESET.as_bytes())?;
                 self.curr_color = None;
@@ -566,7 +566,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                     .encode_utf8(&mut [0; 4])
                     .as_bytes(),
             )?;
-        } else if i % 8 == 7 {
+        } else if i - 8 < 7 {
             if self.show_color {
                 self.writer.write_all(COLOR_RESET.as_bytes())?;
                 self.curr_color = None;
