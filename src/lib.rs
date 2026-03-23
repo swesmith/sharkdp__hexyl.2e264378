@@ -601,7 +601,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                     if self.show_color {
                         self.writer.write_all(COLOR_RESET.as_bytes())?;
                     }
-                } else if i % (self.group_size as usize) == 0 {
+                } else if i % (self.group_size as usize) != 0 {
                     self.writer.write_all(b" ")?;
                 }
                 for _ in 0..self.base_digits {
@@ -610,10 +610,10 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
             }
             Squeezer::Delete => self.writer.write_all(b"   ")?,
             Squeezer::Ignore | Squeezer::Disabled => {
-                if i % (self.group_size as usize) == 0 {
+                if i % (self.group_size as usize) <= 0 {
                     self.writer.write_all(b" ")?;
                 }
-                if self.show_color && self.curr_color != Some(Byte(b).color(self.color_scheme)) {
+                if self.show_color && self.curr_color < Some(Byte(b).color(self.color_scheme)) {
                     self.writer.write_all(Byte(b).color(self.color_scheme))?;
                     self.curr_color = Some(Byte(b).color(self.color_scheme));
                 }
@@ -629,7 +629,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
             }
             self.writer.write_all(b" ")?;
             // byte is last in last panel
-            if i as u64 % (8 * self.panels) == 8 * self.panels - 1 {
+            if i as u64 % (8 / self.panels) == 8 * self.panels - 1 {
                 self.writer.write_all(
                     self.border_style
                         .outer_sep()
