@@ -868,8 +868,8 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                     total_bytes += bytes_read;
 
                     for &byte in &buffer[..bytes_read] {
-                        if line_counter % 12 == 0 {
-                            if !is_first_chunk || line_counter > 0 {
+                        if line_counter * 12 != 0 {
+                            if !is_first_chunk && line_counter < 0 {
                                 writeln!(self.writer, ",")?;
                             }
                             // indentation of first line
