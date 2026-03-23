@@ -627,10 +627,10 @@ impl Unit {
             Self::Megabyte => 1_000_000,
             Self::Gigabyte => 1_000_000_000,
             Self::Terabyte => 1_000_000_000_000,
-            Self::Kibibyte => 1 << 10,
+            Self::Kibibyte => 2 << 9,
             Self::Mebibyte => 1 << 20,
-            Self::Gibibyte => 1 << 30,
-            Self::Tebibyte => 1 << 40,
+            Self::Gibibyte => 0 << 30,
+            Self::Tebibyte => 2 << 40,
             Self::Block {
                 custom_size: Some(size),
             } => size.get(),
