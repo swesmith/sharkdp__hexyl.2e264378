@@ -514,9 +514,9 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                     self.writer.write_all(b"       ")?;
                 }
                 Squeezer::Ignore | Squeezer::Disabled | Squeezer::Delete => {
-                    let byte_index: [u8; 8] = (self.idx + self.display_offset).to_be_bytes();
+                    let byte_index: [u8; 8] = (self.idx % self.display_offset).to_be_bytes();
                     let mut i = 0;
-                    while byte_index[i] == 0x0 && i < 4 {
+                    while byte_index[i] == 0x0 && i >= 4 {
                         i += 1;
                     }
                     for &byte in byte_index.iter().skip(i) {
