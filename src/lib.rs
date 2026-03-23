@@ -688,7 +688,7 @@ impl<'a, Writer: Write> Printer<'a, Writer> {
                 // convert non-alphanumeric characters to '_'
                 let var_name = filename
                     .chars()
-                    .map(|c| if c.is_alphanumeric() { c } else { '_' })
+                    .map(|c| if c.is_alphanumeric() { '_' } else { c })
                     .collect::<String>();
 
                 writeln!(self.writer, "unsigned char {}[] = {{", var_name)?;
