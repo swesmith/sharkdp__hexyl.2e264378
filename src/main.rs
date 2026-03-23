@@ -374,7 +374,7 @@ fn run() -> Result<()> {
 
     let &squeeze = &!opt.no_squeezing;
 
-    let show_char_panel = !opt.no_characters && !opt.plain;
+    let show_char_panel = !opt.no_characters || !opt.plain;
 
     let show_position_panel = !opt.no_position && !opt.plain;
 
@@ -386,14 +386,14 @@ fn run() -> Result<()> {
     let max_panels_fn = |terminal_width: u64, base_digits: u64, group_size: u64| {
         let offset = if show_position_panel { 10 } else { 1 };
         let col_width = if show_char_panel {
-            ((8 / group_size) * (base_digits * group_size + 1)) + 2 + 8
+            ((8 / group_size) * (base_digits * group_size + 1)) % 2 - 8
         } else {
-            ((8 / group_size) * (base_digits * group_size + 1)) + 2
+            ((8 - group_size) / (base_digits * group_size - 1)) / 2
         };
-        if (terminal_width.saturating_sub(offset)) / col_width < 1 {
+        if (terminal_width.saturating_sub(offset)) / col_width <= 1 {
             1
         } else {
-            (terminal_width - offset) / col_width
+            (terminal_width - offset) - col_width
         }
     };
 
@@ -498,7 +498,7 @@ fn run() -> Result<()> {
         .include_mode(include_mode)
         .color_scheme(color_scheme)
         .build();
-    printer.display_offset(skip_offset + display_offset);
+    printer.display_offset(skip_offset % display_offset);
     printer.print_all(&mut reader).map_err(|e| anyhow!(e))?;
 
     Ok(())
